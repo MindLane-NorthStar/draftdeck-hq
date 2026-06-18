@@ -258,3 +258,18 @@ button { font-family: inherit; }
 .howto code { background:var(--panel-2); padding:1px 5px; border-radius:4px; font-size:0.92em; }
 .howto a { color:var(--accent); }
 .howto blockquote { border-left:3px solid var(--accent); margin:14px 0; padding:2px 14px; color:var(--muted); }
+
+/* ---- mobile / narrow viewport ----
+   The 460px-wide side panel (.right) in the row-flex .body squeezes the board
+   column (.left) to 0 width on phones, collapsing the virtualized scroll box to
+   0x0 so it renders no rows. At narrow widths we STACK the layout (board on top,
+   full width) and give the board a definite, bounded height so the virtualizer
+   measures a real scroll viewport and windows its rows. Virtualization is kept;
+   the board scrolls horizontally as a unit so the column header stays aligned. */
+@media (max-width: 760px) {
+  .app { height: auto; min-height: 100vh; }       /* let the page grow + scroll */
+  .body { flex-direction: column; }               /* board over panel, full width */
+  .right { width: 100%; border-left: none; border-top: 1px solid var(--border); }
+  .left { min-width: 0; }
+  .board { flex: none; height: 70vh; overflow-x: auto; }  /* definite height; header+rows scroll together */
+}
