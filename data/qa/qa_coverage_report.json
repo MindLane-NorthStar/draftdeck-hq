@@ -1,0 +1,796 @@
+{
+  "total_rows": 10398,
+  "report_scope_n": 10396,
+  "training_universe_n": 5923,
+  "n_drafted": 5923,
+  "n_udfa_features_only": 4473,
+  "universe_note": "Universe rule (spec 3.10) = all drafted + UDFAs with >=1 NFL snap. The handoff carries NO career-AV/snap signal for undrafted players (all 4112 undrafted carav==0, 363 null), so the UDFA-with-snap branch matches 0 players and the supervised universe collapses to drafted-only. Including UDFAs as a training TARGET is BLOCKED pending a PFR snaps/AV ingest (Track-2 data item). UDFA *features* are assembled and reported under 'UDFA feature-readiness' so they are ready when that lands.",
+  "method_note": "cfbd_match here = matched to a CFBD player-season anywhere in the point-in-time window [draft_year-6, draft_year-1], preferring a school match but accepting name-only. Stage A probed a SINGLE prior season with name+school, so pipeline rates are expectedly higher than the Stage A anchors \u2014 not inflation. cfbd_production additionally requires position-appropriate box stats and excludes OL by design (spec 7b.2).",
+  "cfbd_season_coverage": {
+    "2000": 0,
+    "2001": 0,
+    "2002": 0,
+    "2003": 0,
+    "2004": 8,
+    "2005": 60,
+    "2006": 499,
+    "2007": 1170,
+    "2008": 2068,
+    "2009": 3068,
+    "2010": 3194,
+    "2011": 3292,
+    "2012": 3626,
+    "2013": 4175,
+    "2014": 4235,
+    "2015": 4329,
+    "2016": 9592,
+    "2017": 10023,
+    "2018": 10421,
+    "2019": 10335,
+    "2020": 7310,
+    "2021": 10798,
+    "2022": 13155,
+    "2023": 12639,
+    "2024": 12848,
+    "2025": 13449
+  },
+  "overall_drafted": {
+    "combine": 82.5,
+    "cfb_id_anchor": 71.9,
+    "cfbd_match": 50.6,
+    "cfbd_production": 37.3,
+    "recruiting": 63.8,
+    "school_context": 89.6
+  },
+  "stage_a_anchors": {
+    "combine": 83.0,
+    "cfb_id_anchor": 73.0,
+    "cfbd_match_by_year": {
+      "2014": 52.0,
+      "2019": 78.0,
+      "2023": 75.0
+    }
+  },
+  "by_year": [
+    {
+      "year": 2000,
+      "n": 170,
+      "combine": 83.5,
+      "cfb_id_anchor": 38.8,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 0.0,
+      "school_context": 0.0
+    },
+    {
+      "year": 2001,
+      "n": 191,
+      "combine": 86.4,
+      "cfb_id_anchor": 60.2,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 0.0,
+      "school_context": 91.1
+    },
+    {
+      "year": 2002,
+      "n": 173,
+      "combine": 87.3,
+      "cfb_id_anchor": 61.8,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 1.2,
+      "school_context": 87.3
+    },
+    {
+      "year": 2003,
+      "n": 177,
+      "combine": 87.6,
+      "cfb_id_anchor": 63.8,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 1.1,
+      "school_context": 94.9
+    },
+    {
+      "year": 2004,
+      "n": 175,
+      "combine": 89.1,
+      "cfb_id_anchor": 65.7,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 8.0,
+      "school_context": 93.1
+    },
+    {
+      "year": 2005,
+      "n": 218,
+      "combine": 79.4,
+      "cfb_id_anchor": 55.0,
+      "cfbd_match": 0.5,
+      "cfbd_production": 0.0,
+      "recruiting": 22.0,
+      "school_context": 90.8
+    },
+    {
+      "year": 2006,
+      "n": 216,
+      "combine": 82.4,
+      "cfb_id_anchor": 67.1,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 40.3,
+      "school_context": 90.3
+    },
+    {
+      "year": 2007,
+      "n": 219,
+      "combine": 77.6,
+      "cfb_id_anchor": 67.6,
+      "cfbd_match": 0.0,
+      "cfbd_production": 0.0,
+      "recruiting": 58.9,
+      "school_context": 88.1
+    },
+    {
+      "year": 2008,
+      "n": 228,
+      "combine": 87.7,
+      "cfb_id_anchor": 73.7,
+      "cfbd_match": 0.4,
+      "cfbd_production": 0.0,
+      "recruiting": 64.0,
+      "school_context": 87.3
+    },
+    {
+      "year": 2009,
+      "n": 239,
+      "combine": 81.6,
+      "cfb_id_anchor": 72.8,
+      "cfbd_match": 2.1,
+      "cfbd_production": 0.0,
+      "recruiting": 63.2,
+      "school_context": 90.0
+    },
+    {
+      "year": 2010,
+      "n": 238,
+      "combine": 82.8,
+      "cfb_id_anchor": 75.6,
+      "cfbd_match": 65.5,
+      "cfbd_production": 27.7,
+      "recruiting": 70.6,
+      "school_context": 91.2
+    },
+    {
+      "year": 2011,
+      "n": 236,
+      "combine": 88.1,
+      "cfb_id_anchor": 77.5,
+      "cfbd_match": 64.4,
+      "cfbd_production": 29.2,
+      "recruiting": 72.5,
+      "school_context": 90.7
+    },
+    {
+      "year": 2012,
+      "n": 233,
+      "combine": 85.4,
+      "cfb_id_anchor": 74.7,
+      "cfbd_match": 58.4,
+      "cfbd_production": 28.3,
+      "recruiting": 78.5,
+      "school_context": 91.0
+    },
+    {
+      "year": 2013,
+      "n": 241,
+      "combine": 88.8,
+      "cfb_id_anchor": 73.4,
+      "cfbd_match": 67.6,
+      "cfbd_production": 31.1,
+      "recruiting": 80.9,
+      "school_context": 88.8
+    },
+    {
+      "year": 2014,
+      "n": 243,
+      "combine": 87.7,
+      "cfb_id_anchor": 80.7,
+      "cfbd_match": 60.5,
+      "cfbd_production": 28.8,
+      "recruiting": 75.7,
+      "school_context": 88.5
+    },
+    {
+      "year": 2015,
+      "n": 244,
+      "combine": 83.2,
+      "cfb_id_anchor": 77.5,
+      "cfbd_match": 58.6,
+      "cfbd_production": 29.5,
+      "recruiting": 80.3,
+      "school_context": 90.6
+    },
+    {
+      "year": 2016,
+      "n": 245,
+      "combine": 84.9,
+      "cfb_id_anchor": 79.2,
+      "cfbd_match": 65.3,
+      "cfbd_production": 29.8,
+      "recruiting": 81.2,
+      "school_context": 91.0
+    },
+    {
+      "year": 2017,
+      "n": 237,
+      "combine": 88.2,
+      "cfb_id_anchor": 83.5,
+      "cfbd_match": 81.9,
+      "cfbd_production": 78.1,
+      "recruiting": 80.6,
+      "school_context": 91.1
+    },
+    {
+      "year": 2018,
+      "n": 239,
+      "combine": 84.9,
+      "cfb_id_anchor": 76.6,
+      "cfbd_match": 88.3,
+      "cfbd_production": 78.7,
+      "recruiting": 82.0,
+      "school_context": 91.2
+    },
+    {
+      "year": 2019,
+      "n": 234,
+      "combine": 85.5,
+      "cfb_id_anchor": 82.1,
+      "cfbd_match": 90.6,
+      "cfbd_production": 79.5,
+      "recruiting": 84.6,
+      "school_context": 91.9
+    },
+    {
+      "year": 2020,
+      "n": 209,
+      "combine": 99.0,
+      "cfb_id_anchor": 96.2,
+      "cfbd_match": 87.1,
+      "cfbd_production": 76.6,
+      "recruiting": 86.1,
+      "school_context": 95.7
+    },
+    {
+      "year": 2021,
+      "n": 198,
+      "combine": 75.3,
+      "cfb_id_anchor": 73.2,
+      "cfbd_match": 87.4,
+      "cfbd_production": 74.7,
+      "recruiting": 91.9,
+      "school_context": 95.5
+    },
+    {
+      "year": 2022,
+      "n": 208,
+      "combine": 97.6,
+      "cfb_id_anchor": 91.3,
+      "cfbd_match": 85.1,
+      "cfbd_production": 73.6,
+      "recruiting": 90.4,
+      "school_context": 93.8
+    },
+    {
+      "year": 2023,
+      "n": 210,
+      "combine": 84.8,
+      "cfb_id_anchor": 83.8,
+      "cfbd_match": 84.8,
+      "cfbd_production": 79.0,
+      "recruiting": 85.7,
+      "school_context": 99.0
+    },
+    {
+      "year": 2024,
+      "n": 231,
+      "combine": 86.6,
+      "cfb_id_anchor": 86.6,
+      "cfbd_match": 83.5,
+      "cfbd_production": 73.2,
+      "recruiting": 85.3,
+      "school_context": 99.6
+    },
+    {
+      "year": 2025,
+      "n": 237,
+      "combine": 89.9,
+      "cfb_id_anchor": 89.0,
+      "cfbd_match": 88.6,
+      "cfbd_production": 78.5,
+      "recruiting": 87.8,
+      "school_context": 99.2
+    },
+    {
+      "year": 2026,
+      "n": 234,
+      "combine": 0.0,
+      "cfb_id_anchor": 0.0,
+      "cfbd_match": 87.6,
+      "cfbd_production": 76.1,
+      "recruiting": 79.5,
+      "school_context": 98.3
+    }
+  ],
+  "by_group": [
+    {
+      "grp": "DB",
+      "n": 1215,
+      "combine": 80.7,
+      "cfb_id_anchor": 72.9,
+      "cfbd_match": 60.6,
+      "cfbd_production": 36.1,
+      "recruiting": 64.0,
+      "school_context": 88.1
+    },
+    {
+      "grp": "DT",
+      "n": 1006,
+      "combine": 82.5,
+      "cfb_id_anchor": 70.3,
+      "cfbd_match": 43.7,
+      "cfbd_production": 35.4,
+      "recruiting": 64.8,
+      "school_context": 90.9
+    },
+    {
+      "grp": "LB",
+      "n": 679,
+      "combine": 84.1,
+      "cfb_id_anchor": 77.0,
+      "cfbd_match": 54.5,
+      "cfbd_production": 32.0,
+      "recruiting": 64.4,
+      "school_context": 91.5
+    },
+    {
+      "grp": "OL",
+      "n": 1061,
+      "combine": 79.5,
+      "cfb_id_anchor": 54.1,
+      "cfbd_match": 23.5,
+      "cfbd_production": 0.0,
+      "recruiting": 59.6,
+      "school_context": 88.0
+    },
+    {
+      "grp": "QB",
+      "n": 299,
+      "combine": 87.6,
+      "cfb_id_anchor": 83.3,
+      "cfbd_match": 59.2,
+      "cfbd_production": 59.2,
+      "recruiting": 68.9,
+      "school_context": 88.6
+    },
+    {
+      "grp": "RB",
+      "n": 543,
+      "combine": 85.6,
+      "cfb_id_anchor": 81.4,
+      "cfbd_match": 61.1,
+      "cfbd_production": 61.1,
+      "recruiting": 66.1,
+      "school_context": 90.8
+    },
+    {
+      "grp": "TE",
+      "n": 345,
+      "combine": 83.2,
+      "cfb_id_anchor": 78.6,
+      "cfbd_match": 63.5,
+      "cfbd_production": 62.9,
+      "recruiting": 62.9,
+      "school_context": 91.3
+    },
+    {
+      "grp": "WR",
+      "n": 775,
+      "combine": 83.7,
+      "cfb_id_anchor": 78.5,
+      "cfbd_match": 61.4,
+      "cfbd_production": 60.9,
+      "recruiting": 64.6,
+      "school_context": 89.7
+    }
+  ],
+  "by_round": [
+    {
+      "round_lbl": "R1",
+      "n": 759,
+      "combine": 94.3,
+      "cfb_id_anchor": 89.1,
+      "cfbd_match": 52.3,
+      "cfbd_production": 35.8,
+      "recruiting": 75.6,
+      "school_context": 96.4
+    },
+    {
+      "round_lbl": "R2",
+      "n": 789,
+      "combine": 93.4,
+      "cfb_id_anchor": 82.4,
+      "cfbd_match": 50.8,
+      "cfbd_production": 37.8,
+      "recruiting": 66.5,
+      "school_context": 91.6
+    },
+    {
+      "round_lbl": "R3",
+      "n": 886,
+      "combine": 92.1,
+      "cfb_id_anchor": 80.8,
+      "cfbd_match": 51.4,
+      "cfbd_production": 37.2,
+      "recruiting": 63.7,
+      "school_context": 90.1
+    },
+    {
+      "round_lbl": "R4",
+      "n": 863,
+      "combine": 85.5,
+      "cfb_id_anchor": 73.8,
+      "cfbd_match": 50.3,
+      "cfbd_production": 38.6,
+      "recruiting": 61.8,
+      "school_context": 89.1
+    },
+    {
+      "round_lbl": "R5",
+      "n": 961,
+      "combine": 82.2,
+      "cfb_id_anchor": 68.6,
+      "cfbd_match": 50.5,
+      "cfbd_production": 38.2,
+      "recruiting": 59.5,
+      "school_context": 86.6
+    },
+    {
+      "round_lbl": "R6",
+      "n": 940,
+      "combine": 68.8,
+      "cfb_id_anchor": 57.9,
+      "cfbd_match": 49.3,
+      "cfbd_production": 36.5,
+      "recruiting": 60.1,
+      "school_context": 86.8
+    },
+    {
+      "round_lbl": "R7",
+      "n": 725,
+      "combine": 61.4,
+      "cfb_id_anchor": 52.1,
+      "cfbd_match": 50.2,
+      "cfbd_production": 36.8,
+      "recruiting": 61.8,
+      "school_context": 88.0
+    }
+  ],
+  "fill_rates_drafted": {
+    "ht": 84.8,
+    "wt": 84.8,
+    "forty": 77.9,
+    "forty_filled": 84.9,
+    "athletic_composite": 85.0,
+    "n_drills_present": 100.0,
+    "stars": 63.8,
+    "rating": 63.8,
+    "ranking": 63.8,
+    "sp_rating": 89.3,
+    "srs_rating": 88.3,
+    "conference": 89.3,
+    "is_fbs": 100.0,
+    "age_at_draft": 96.6,
+    "outcome_pct_byposition": 92.0
+  },
+  "production_fill_matched": {
+    "_denominator_n_matched": 2999,
+    "car_passing_YDS": 15.8,
+    "car_rushing_YDS": 38.1,
+    "car_receiving_YDS": 42.5,
+    "car_defensive_TOT": 58.9,
+    "car_defensive_SACKS": 58.9,
+    "fin_passing_YDS": 11.7,
+    "fin_rushing_YDS": 32.1,
+    "fin_receiving_YDS": 38.0,
+    "fin_defensive_TOT": 51.7,
+    "dominator_rec": 38.0,
+    "dominator_rush": 32.1,
+    "rec_yd_share": 38.0,
+    "rush_yd_share": 32.1
+  },
+  "udfa_readiness": {
+    "n": 4473,
+    "combine": 41.4,
+    "cfbd_match": 56.9,
+    "cfbd_production": 44.5,
+    "recruiting": 65.9,
+    "school_context": 86.9
+  },
+  "production_by_year_group": {
+    "2000": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2001": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2002": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2003": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2004": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2005": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2006": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2007": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2008": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2009": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 0.0,
+      "RB": 0.0,
+      "TE": 0.0,
+      "WR": 0.0
+    },
+    "2010": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 92.3,
+      "RB": 86.7,
+      "TE": 88.9,
+      "WR": 83.3
+    },
+    "2011": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 75.0,
+      "RB": 96.4,
+      "TE": 83.3,
+      "WR": 92.0
+    },
+    "2012": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 91.7,
+      "RB": 85.0,
+      "TE": 88.9,
+      "WR": 90.9
+    },
+    "2013": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 81.8,
+      "RB": 96.2,
+      "TE": 100.0,
+      "WR": 89.3
+    },
+    "2014": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 92.9,
+      "RB": 90.5,
+      "TE": 100.0,
+      "WR": 87.5
+    },
+    "2015": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 90.5,
+      "TE": 89.5,
+      "WR": 87.9
+    },
+    "2016": {
+      "DB": 0.0,
+      "DT": 0.0,
+      "LB": 0.0,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 95.7,
+      "TE": 90.0,
+      "WR": 87.1
+    },
+    "2017": {
+      "DB": 92.5,
+      "DT": 83.3,
+      "LB": 96.0,
+      "OL": 0.0,
+      "QB": 90.0,
+      "RB": 89.3,
+      "TE": 85.7,
+      "WR": 96.9
+    },
+    "2018": {
+      "DB": 100.0,
+      "DT": 82.9,
+      "LB": 91.7,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 95.0,
+      "TE": 100.0,
+      "WR": 90.9
+    },
+    "2019": {
+      "DB": 90.4,
+      "DT": 97.0,
+      "LB": 96.7,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 100.0,
+      "TE": 100.0,
+      "WR": 96.4
+    },
+    "2020": {
+      "DB": 90.2,
+      "DT": 100.0,
+      "LB": 96.3,
+      "OL": 0.0,
+      "QB": 90.9,
+      "RB": 87.5,
+      "TE": 90.0,
+      "WR": 96.9
+    },
+    "2021": {
+      "DB": 98.0,
+      "DT": 93.5,
+      "LB": 100.0,
+      "OL": 0.0,
+      "QB": 87.5,
+      "RB": 94.4,
+      "TE": 87.5,
+      "WR": 83.3
+    },
+    "2022": {
+      "DB": 92.7,
+      "DT": 97.1,
+      "LB": 94.7,
+      "OL": 0.0,
+      "QB": 87.5,
+      "RB": 100.0,
+      "TE": 100.0,
+      "WR": 92.0
+    },
+    "2023": {
+      "DB": 93.2,
+      "DT": 94.4,
+      "LB": 94.1,
+      "OL": 0.0,
+      "QB": 92.3,
+      "RB": 100.0,
+      "TE": 100.0,
+      "WR": 100.0
+    },
+    "2024": {
+      "DB": 96.2,
+      "DT": 86.1,
+      "LB": 95.0,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 94.7,
+      "TE": 90.9,
+      "WR": 90.9
+    },
+    "2025": {
+      "DB": 100.0,
+      "DT": 86.2,
+      "LB": 94.7,
+      "OL": 0.0,
+      "QB": 91.7,
+      "RB": 91.7,
+      "TE": 100.0,
+      "WR": 93.1
+    },
+    "2026": {
+      "DB": 100.0,
+      "DT": 95.7,
+      "LB": 95.0,
+      "OL": 0.0,
+      "QB": 100.0,
+      "RB": 85.7,
+      "TE": 100.0,
+      "WR": 90.9
+    }
+  },
+  "data_freshness_flags": [
+    "draft 2026: combine 0% but cfbd_match 88% \u2014 the nflverse combine release has not backfilled draft_year/draft_ovr for this class yet, so the (year,pick) keystone finds no combine row. The class DID join on the CFBD side; the athletic pillar returns once nflverse updates (or via a name+season combine fallback). NOT a silent drop."
+  ]
+}

@@ -1,0 +1,6 @@
+# Runtime dependencies for the DraftDeck HQ web service (api/main.py).
+# The app only reads the frozen CSV/JSON in data/ — no parquet, no CFBD calls —
+# so pyarrow / scikit-learn / scipy / requests (pipeline-only) are intentionally absent.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pandas>=2.2

@@ -1,0 +1,232 @@
+{
+  "confirm1_three_way_rho": {
+    "n": 4125,
+    "pooled": {
+      "a_raw_read": 0.6064,
+      "b_recal_only": 0.6002,
+      "c_recal_plus_market": 0.6002,
+      "market_only": 0.556
+    },
+    "mean_of_window": {
+      "a_raw_read": 0.6055,
+      "b_recal_only": 0.6065,
+      "c_recal_plus_market": 0.6065
+    },
+    "blend_weight_per_fold": [
+      {
+        "year": 2005,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2006,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2007,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2008,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2009,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2010,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2011,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2012,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2013,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2014,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2015,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2016,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2017,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2018,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2019,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2020,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2021,
+        "blend_w": 1.0
+      },
+      {
+        "year": 2022,
+        "blend_w": 1.0
+      }
+    ],
+    "market_help_by_era": [
+      {
+        "era": "pre-2010",
+        "n": 1120,
+        "b_recal": 0.5778,
+        "c_blend": 0.5778,
+        "market_help_delta": 0.0
+      },
+      {
+        "era": "2010-2016",
+        "n": 1680,
+        "b_recal": 0.6035,
+        "c_blend": 0.6035,
+        "market_help_delta": 0.0
+      },
+      {
+        "era": "2017+",
+        "n": 1325,
+        "b_recal": 0.6162,
+        "c_blend": 0.6162,
+        "market_help_delta": 0.0
+      }
+    ],
+    "note": "blend weight w=1.0 in every fold => market is discarded by the optimizer; it helps the ranking in no era/position. Recal is rank-preserving (mean-of-window a==b), so ranking uses the raw read."
+  },
+  "confirm2_production_sanity": {
+    "WR": {
+      "n": 244,
+      "prod_dominator": {
+        "rho": 0.1252,
+        "n_nonnull": 228
+      },
+      "prod_share": {
+        "rho": 0.1375,
+        "n_nonnull": 228
+      },
+      "prod_career_z": {
+        "rho": 0.1977,
+        "n_nonnull": 228
+      }
+    },
+    "RB": {
+      "n": 164,
+      "prod_dominator": {
+        "rho": 0.2442,
+        "n_nonnull": 156
+      },
+      "prod_share": {
+        "rho": 0.2077,
+        "n_nonnull": 156
+      },
+      "prod_career_z": {
+        "rho": 0.3366,
+        "n_nonnull": 156
+      }
+    },
+    "TE": {
+      "n": 101,
+      "prod_dominator": {
+        "rho": 0.1706,
+        "n_nonnull": 96
+      },
+      "prod_share": {
+        "rho": 0.2505,
+        "n_nonnull": 96
+      },
+      "prod_career_z": {
+        "rho": 0.217,
+        "n_nonnull": 96
+      }
+    },
+    "interpretation": "clearly positive => production features are real, not broken; their ~0 contribution to APEX+ is redundancy with the read (which was trained on the same data), not a featurization defect."
+  },
+  "confirm3_odds_validation": {
+    "reliability_recalibrated_read": {
+      "bins": [
+        {
+          "bin": 1,
+          "mean_pred": 0.1688,
+          "mean_outcome": 0.1831,
+          "n": 19
+        },
+        {
+          "bin": 2,
+          "mean_pred": 0.2659,
+          "mean_outcome": 0.2813,
+          "n": 216
+        },
+        {
+          "bin": 3,
+          "mean_pred": 0.359,
+          "mean_outcome": 0.3527,
+          "n": 1317
+        },
+        {
+          "bin": 4,
+          "mean_pred": 0.4655,
+          "mean_outcome": 0.4722,
+          "n": 661
+        },
+        {
+          "bin": 5,
+          "mean_pred": 0.5593,
+          "mean_outcome": 0.5529,
+          "n": 683
+        },
+        {
+          "bin": 6,
+          "mean_pred": 0.6633,
+          "mean_outcome": 0.6609,
+          "n": 389
+        },
+        {
+          "bin": 7,
+          "mean_pred": 0.7495,
+          "mean_outcome": 0.7387,
+          "n": 455
+        },
+        {
+          "bin": 8,
+          "mean_pred": 0.8393,
+          "mean_outcome": 0.821,
+          "n": 307
+        },
+        {
+          "bin": 9,
+          "mean_pred": 0.9197,
+          "mean_outcome": 0.9085,
+          "n": 78
+        }
+      ],
+      "calibration_error": 0.0081,
+      "n": 4125
+    },
+    "brier_starter_or_better": {
+      "read_cal": 0.1833,
+      "market": 0.1932,
+      "raw_read_naive": 0.1865
+    },
+    "n": 4125
+  },
+  "n_scored": 5923,
+  "model_version": "pipeline-0.1.0-phase7b"
+}

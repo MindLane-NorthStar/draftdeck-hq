@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://draftdeck-hq/contract/player.schema.json",
+  "title": "DraftDeck HQ — Canonical Player Record",
+  "description": "One graded player as served by the API. Derived from data/model/apex_v2_odds.csv (authoritative DraftDeck Grade outputs for drafted players) enriched with display fields from the read-only feature table (Spec Section 4). Ranking is driven by the ranking signal (read_score); apex_v2 + odds + interval drive the card. There is no market blend in the ranking and no v1-style leaky edge/odds field. Field names are unchanged from the frozen artifacts; only displayed labels differ.",
+  "type": "object",
+  "required": [
+    "player_id", "name", "position_group", "draft_year", "draft_held",
+    "status", "read_score", "read_basis", "career_maturity",
+    "model_version", "data_as_of"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "player_id": { "type": "integer", "description": "Stable id (pipeline rid); join key across model + feature artifacts." },
+    "name": { "type": "string" },
+    "college": { "type": ["string", "null"] },
+    "position_raw": { "type": ["string", "null"], "description": "Raw position label (e.g. CB, EDGE, OT)." },
+    "position_group": { "type": "string", "description": "Coarse evaluation group (DB, DT, LB, OL, QB, RB, TE, WR)." },
+    "draft_year": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+    "draft_held": { "type": "boolean", "description": "Whether this class's draft has occurred. Data-driven (replaces the dead v1 year>=2027 flag). When false the player is a pre-draft prospect." },
+    "status": { "type": "string", "enum": ["drafted", "undrafted"], "description": "drafted = in the graded set (has apex_v2 + calibrated odds). undrafted = pre-draft/UDFA state: read_score + lean_vs_class only, no calibrated grade (drafted players only)." },
+    "pick": { "type": ["integer", "null"], "minimum": 1 },
+    "round": { "type": ["integer", "null"], "minimum": 1 },
+
+    "read_score": { "type": "number", "minimum": 0, "maximum": 1, "description": "The ranking signal in [0,1]. NEVER rendered as a >100 percentile, and not surfaced as a primary board column. For drafted = read_norm (authoritative). For undrafted = min-max display normalization of the raw pre-draft signal." },
+    "read_basis": { "type": "string", "enum": ["read_norm", "read_minmax"], "description": "Provenance of read_score." },
+
+    "apex_v2": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Calibrated expected within-position percentile. Drafted only; null for undrafted." },
+    "apex_v2_lo": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "apex_v2_hi": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+
+    "odds": {
+      "description": "Calibrated tier probabilities (walk-forward isotonic). Sum to 1. Drafted only; null for undrafted.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["minimal", "contributor", "starter", "star"],
+          "additionalProperties": false,
+          "properties": {
+            "minimal": { "type": "number", "minimum": 0, "maximum": 1 },
+            "contributor": { "type": "number", "minimum": 0, "maximum": 1 },
+            "starter": { "type": "number", "minimum": 0, "maximum": 1 },
+            "star": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      ]
+    },
+    "tier": { "type": ["string", "null"], "enum": ["Minimal", "Contributor", "Starter", "Star", null] },
+
+    "actual_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Realized within-position career-AV percentile (the validation target y). Null for in-progress/unsettled. Used for the pick-to-outcome map, never for ranking." },
+
+    "vor": { "type": ["number", "null"], "description": "Value Over Replacement (Section 6.1): apex_v2 - replacement[position_group]. Drafted only; shown alongside raw value, never replacing it." },
+    "replacement": { "type": ["number", "null"], "description": "Position-group replacement level (median grade / apex_v2 of late-Day-3 R6-7 picks) used to compute vor." },
+    "edge_vs_market": { "type": ["number", "null"], "description": "DRAFTED only: read_score - market_ref. A transparent reference delta. Never co-sorted with lean_vs_class and never used for ranking." },
+    "lean_vs_class": { "type": ["number", "null"], "description": "UNDRAFTED/pre-draft only: read_score - 0.5. Never co-sorted with edge_vs_market." },
+    "market_ref": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Reference market percentile (stage-1 curve). Reference only; never blended into the ranking." },
+
+    "career_maturity": { "type": "string", "enum": ["settled", "maturing", "in_progress"], "description": "settled <=2019; maturing 2020-2022; in_progress 2023+. Drives interval widening copy." },
+
+    "model_version": { "type": "string" },
+    "data_as_of": { "type": "string", "description": "ISO date the model artifacts were produced (Spec 1.5 auditability)." }
+  }
+}

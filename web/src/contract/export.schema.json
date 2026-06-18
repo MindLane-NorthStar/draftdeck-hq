@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://draftdeck-hq/contract/export.schema.json",
+  "title": "DraftDeck HQ — API Export Shapes",
+  "description": "The payload shapes the FastAPI read layer serves. Player records follow player.schema.json. Meta + calibration are documented here so the front-end and any consumer share one contract.",
+  "type": "object",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["model_version", "data_as_of", "counts", "coverage_copy", "tiers", "read_bounds", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "model_version": { "type": "string" },
+        "data_as_of": { "type": "string" },
+        "counts": {
+          "type": "object",
+          "required": ["total", "drafted", "undrafted", "settled", "maturing", "in_progress"],
+          "additionalProperties": true,
+          "properties": {
+            "total": { "type": "integer" },
+            "drafted": { "type": "integer" },
+            "undrafted": { "type": "integer" },
+            "settled": { "type": "integer" },
+            "maturing": { "type": "integer" },
+            "in_progress": { "type": "integer" },
+            "by_year": { "type": "object", "additionalProperties": { "type": "integer" } }
+          }
+        },
+        "coverage_copy": { "type": "string", "description": "Human coverage sentence generated from the live counts (Spec 3.15 fix). Never hardcoded." },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "lower"],
+            "properties": {
+              "name": { "type": "string" },
+              "lower": { "type": "number", "description": "Lower edge (inclusive) of this tier on the outcome percentile." }
+            }
+          }
+        },
+        "odds_cuts": { "type": "array", "items": { "type": "number" } },
+        "read_bounds": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+        },
+        "notes": {
+          "type": "object",
+          "description": "Provenance of each shown quantity (Spec 1.5 / 3.16: no undefined KPI).",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "description": "Passthrough of data/model/calibration_bands.json — the bands behind the odds; drives the why-this-grade explainer.",
+      "required": ["value_isotonic_x", "value_isotonic_y", "tier_cuts", "odds_cuts"],
+      "properties": {
+        "value_isotonic_x": { "type": "array", "items": { "type": "number" } },
+        "value_isotonic_y": { "type": "array", "items": { "type": "number" } },
+        "read_decile_edges": { "type": "array", "items": { "type": "number" } },
+        "decile_outcome_band": { "type": "object" },
+        "odds_cuts": { "type": "array", "items": { "type": "number" } },
+        "tier_cuts": { "type": "array" },
+        "fit_on": { "type": "string" },
+        "n_settled": { "type": "integer" }
+      }
+    },
+    "players_response": {
+      "type": "object",
+      "required": ["meta", "players"],
+      "properties": {
+        "meta": { "$ref": "#/definitions/meta" },
+        "players": { "type": "array", "items": { "$ref": "player.schema.json" } }
+      }
+    }
+  }
+}

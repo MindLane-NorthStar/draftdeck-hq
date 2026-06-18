@@ -1,0 +1,11 @@
+# DraftDeck HQ — Stage-Two Model Card (Phase 7b)
+- **Model version:** pipeline-0.1.0-phase7b
+- **Type:** HistGradientBoostingRegressor, monotone-constrained, native NaN + categorical splits.
+- **Target:** within-(draft-year, position-group) career-AV percentile (mid-rank).
+- **Universe:** drafted only (5,923); UDFA blocked (no outcome in handoff).
+- **Training window:** ≤2019 full weight, 2020–2022 maturity-down-weighted.
+- **Inputs:** inherited v1 read, athletic composite, recruiting rating, position-collapsed production composites (+missingness flags), school context, age-at-draft (+missing flag), position group.
+- **APEX+:** isotonic read recalibration + LS-optimal convex blend with the monotone market curve (blend w=1.0); replaces global ×3.5.
+- **Walk-forward acceptance:** PASS=False; pooled APEX+ rho=0.6052 vs market 0.556 / inherited read 0.6064.
+- **Point-in-time:** every college feature capped at draft_year−1; career AV is target-only.
+- **Status:** validated, NOT deployed; read not swapped into the app.

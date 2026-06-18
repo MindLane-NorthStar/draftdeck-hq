@@ -1,0 +1,24 @@
+{
+  "model_version": "pipeline-0.1.0-phase7b",
+  "built_utc": "2026-06-16T15:12:11.066223Z",
+  "code_hash": "7d3f90069b21",
+  "rows": 10398,
+  "universe_n": 5923,
+  "drafted": 5923,
+  "inputs": {
+    "roster": "coverage/index.html (const D)",
+    "combine": "coverage/combine.csv",
+    "draft_picks": "https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+    "cfbd_stats_years": [
+      2000,
+      2025
+    ],
+    "cfbd_recruit_years": [
+      2000,
+      2024
+    ]
+  },
+  "point_in_time_rule": "college features capped at draft_year-1; combine pre-draft",
+  "universe_rule": "all drafted + undrafted with career AV>0; OTH dropped",
+  "target_default": "within-(year,position-group) career-AV percentile, mid-rank"
+}

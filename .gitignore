@@ -1,0 +1,37 @@
+# ── secrets ───────────────────────────────────────────────────────────────
+.env
+*.env
+.env.*
+
+# ── python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# ── node / build cache ───────────────────────────────────────────────────────
+node_modules/
+web/tsconfig.tsbuildinfo
+*.tsbuildinfo
+# NOTE: web/dist is intentionally COMMITTED (pre-built front-end) so Render needs
+# no Node/npm — it just pip-installs and runs uvicorn, which serves web/dist.
+
+# ── dev artifacts (screenshots etc.) ─────────────────────────────────────────
+artifacts/
+
+# ── large, BUILD-ONLY data caches (NOT needed at runtime) ────────────────────
+# The running app reads only: data/model/*, data/features/feature_table.csv,
+# data/manifest.json. The CFBD raw cache (~291 MB) and pipeline intermediates are
+# build-time only — excluded so the repo stays lean and the push doesn't bloat.
+data/raw/
+data/interim/
+data/features/*.parquet
+
+# ── transient run logs under data/qa (keep the .md/.json reports) ────────────
+data/qa/*.log
+data/qa/*_log.txt
+data/qa/run.log
+
+# NOTE: verify*.mjs are intentionally TRACKED — they are the decision-layer /
+# need-tilt verification tests, not throwaway.

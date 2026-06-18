@@ -1,0 +1,17 @@
+# DraftDeck HQ — Render Blueprint.  LOCAL PREP — not connected/deployed by Claude.
+# ONE Python web service. The React front-end is PRE-BUILT locally and committed
+# (web/dist), so Render needs NO Node/npm: it just pip-installs and runs uvicorn,
+# which serves web/dist at / (SPA fallback) and the /v2/* API at the same origin.
+#
+# No secrets, no env vars: the app reads only the frozen files in data/
+# (data/model/*, data/features/feature_table.csv, data/manifest.json) and makes NO
+# CFBD calls, so CFBD_API_KEY is NOT needed at runtime.
+services:
+  - type: web
+    name: draftdeck-hq
+    runtime: python
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /v2/health
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
